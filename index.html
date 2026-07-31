@@ -1,0 +1,3549 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dr. Jess Academy — Learn From Anywhere</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <style>
+      /* ============================================================
+           TOKENS — Light Mode (default)
+        ============================================================ */
+      :root {
+        --bg: #fff8f0;
+        --bg-deep: #f3ede4;
+        --card: #ffffff;
+        --green-dark: #123524;
+        --green-dark-hover: #0d1f17;
+        --green-sage: #a3b18a;
+        --green-sage-dark: #7d8f64;
+        --green-pastel: #d8f3dc;
+        --green-evergreen: #355e3b;
+        --green-evergreen-dark: #244a2a;
+        --text: #2d2d2d;
+        --text-inv: #fff8f0;
+        --line: #d4cfc4;
+        --muted: #5c6b5e;
+        --danger: #c0392b;
+        --success: #355e3b;
+        --shadow: 0 6px 24px rgba(18, 53, 36, 0.08);
+        --shadow-lg: 0 18px 46px rgba(18, 53, 36, 0.14);
+        --r-sm: 8px;
+        --r-md: 14px;
+        --r-lg: 22px;
+        --disclaimer-bg: #fdf3c7;
+        --disclaimer-text: #6b5a10;
+        --hero-overlay: rgba(18, 53, 36, 0.18);
+        --player-bg: #10151c;
+        --player-controls-bg: #0a0e13;
+        --admin-login-bg: #0d1f17;
+        --admin-login-card: #101823;
+        --admin-login-text: #dfe6ec;
+        --live-bg-1: #0e1622;
+        --live-bg-2: #181129;
+      }
+
+      /* ============================================================
+           TOKENS — Dark Mode ("Forest Hacker")
+        ============================================================ */
+      [data-theme="dark"] {
+        --bg: #0d1f17;
+        --bg-deep: #0a1812;
+        --card: #183a2c;
+        --green-dark: #123524;
+        --green-dark-hover: #1a4d36;
+        --green-sage: #a3b18a;
+        --green-sage-dark: #8a9a6e;
+        --green-pastel: #d8f3dc;
+        --green-evergreen: #355e3b;
+        --green-evergreen-dark: #427a4a;
+        --text: #fff8f0;
+        --text-inv: #fff8f0;
+        --line: rgba(255, 248, 240, 0.15);
+        --muted: #9aab9e;
+        --danger: #e07060;
+        --success: #5a9e6b;
+        --shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+        --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.45);
+        --disclaimer-bg: #3a2f0a;
+        --disclaimer-text: #f0d86e;
+        --hero-overlay: rgba(0, 0, 0, 0.35);
+        --player-bg: #0a0f0c;
+        --player-controls-bg: #060a08;
+        --admin-login-bg: #0d1f17;
+        --admin-login-card: #183a2c;
+        --admin-login-text: #fff8f0;
+        --live-bg-1: #0d1f17;
+        --live-bg-2: #0a1812;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        transition:
+          background 0.35s ease,
+          color 0.35s ease;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Fraunces", serif;
+        letter-spacing: -0.01em;
+      }
+      a {
+        color: inherit;
+      }
+      button {
+        font-family: inherit;
+      }
+      img {
+        max-width: 100%;
+      }
+      :focus-visible {
+        outline: 3px solid var(--green-pastel);
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      /* ============================================================
+           DISCLAIMER BAR — sticky at very top
+        ============================================================ */
+      .disclaimer-bar {
+        position: sticky;
+        top: 0;
+        z-index: 10000;
+        background: var(--disclaimer-bg);
+        color: var(--disclaimer-text);
+        text-align: center;
+        padding: 8px 16px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        min-height: 38px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      }
+      .disclaimer-bar i {
+        font-size: 0.9rem;
+      }
+      .disclaimer-bar .dismiss-btn {
+        background: none;
+        border: 1px solid currentColor;
+        color: inherit;
+        padding: 3px 10px;
+        border-radius: 14px;
+        font-size: 0.72rem;
+        cursor: pointer;
+        font-weight: 700;
+        transition: 0.2s;
+        white-space: nowrap;
+      }
+      .disclaimer-bar .dismiss-btn:hover {
+        background: rgba(0, 0, 0, 0.08);
+      }
+
+      /* ============================================================
+           SEAL / CREST
+        ============================================================ */
+      .seal {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: conic-gradient(
+          from 220deg,
+          var(--green-dark),
+          var(--green-sage),
+          var(--green-evergreen),
+          var(--green-dark)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow:
+          inset 0 0 0 3px rgba(255, 255, 255, 0.55),
+          var(--shadow);
+        position: relative;
+      }
+      .seal::after {
+        content: "DJ";
+        font-family: "Fraunces", serif;
+        font-weight: 700;
+        font-size: 0.78rem;
+        color: #fff;
+      }
+      .seal.lg {
+        width: 120px;
+        height: 120px;
+      }
+      .seal.lg::after {
+        font-size: 2.2rem;
+      }
+
+      /* ============================================================
+           NAV / TOPBAR
+        ============================================================ */
+      .topbar {
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 38px;
+        z-index: 900;
+        transition:
+          background 0.35s ease,
+          border-color 0.35s ease;
+      }
+      .topbar-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 12px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+      }
+      .brand-name {
+        font-size: 1.08rem;
+        font-weight: 700;
+      }
+      .brand-name span {
+        display: block;
+        font-family: "Inter";
+        font-weight: 500;
+        font-size: 0.64rem;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: var(--green-sage);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        flex-wrap: wrap;
+      }
+      .nav-links button {
+        background: none;
+        border: none;
+        padding: 8px 13px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: var(--text);
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .nav-links button:hover {
+        background: var(--bg-deep);
+      }
+      .nav-links button.is-active {
+        background: var(--green-dark);
+        color: #fff;
+      }
+      .nav-cta {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .btn {
+        border: none;
+        cursor: pointer;
+        font-weight: 700;
+        border-radius: 30px;
+        padding: 9px 18px;
+        font-size: 0.85rem;
+        transition: 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        white-space: nowrap;
+      }
+      .btn-green {
+        background: var(--green-dark);
+        color: #fff;
+      }
+      .btn-green:hover {
+        background: var(--green-dark-hover);
+        transform: translateY(-1px);
+      }
+      .btn-sage {
+        background: var(--green-sage);
+        color: #1a2a10;
+      }
+      .btn-sage:hover {
+        background: var(--green-sage-dark);
+        transform: translateY(-1px);
+        color: #fff;
+      }
+      .btn-pastel {
+        background: var(--green-pastel);
+        color: #1a2a10;
+      }
+      .btn-pastel:hover {
+        filter: brightness(0.94);
+        transform: translateY(-1px);
+      }
+      .btn-ghost {
+        background: transparent;
+        border: 2px solid var(--line);
+        color: var(--text);
+      }
+      .btn-ghost:hover {
+        border-color: var(--green-dark);
+        color: var(--green-dark);
+      }
+      .btn-outline-white {
+        background: transparent;
+        border: 2px solid rgba(255, 255, 255, 0.7);
+        color: #fff;
+      }
+      .btn-outline-white:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+      .btn-danger {
+        background: transparent;
+        border: 2px solid var(--danger);
+        color: var(--danger);
+      }
+      .btn-danger:hover {
+        background: var(--danger);
+        color: #fff;
+      }
+      .btn-sm {
+        padding: 6px 14px;
+        font-size: 0.78rem;
+      }
+      .user-chip {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--bg-deep);
+        padding: 5px 12px 5px 5px;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 0.82rem;
+      }
+      .user-chip .dot {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--green-evergreen);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
+      .mobile-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text);
+      }
+      .staff-link {
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-size: 0.76rem;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 7px 5px;
+        text-decoration: underline;
+        text-decoration-color: transparent;
+        transition: 0.2s;
+      }
+      .staff-link:hover {
+        color: var(--text);
+        text-decoration-color: var(--text);
+      }
+
+      /* Theme toggle */
+      .theme-toggle {
+        background: var(--bg-deep);
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        cursor: pointer;
+        font-size: 1rem;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.25s;
+        flex-shrink: 0;
+      }
+      .theme-toggle:hover {
+        background: var(--green-pastel);
+        border-color: var(--green-sage);
+      }
+
+      /* ============================================================
+           LAYOUT / PAGES
+        ============================================================ */
+      .page {
+        display: none;
+      }
+      .page.is-active {
+        display: block;
+        animation: rise 0.35s ease;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .wrap {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 22px;
+      }
+
+      /* ---------- HERO ---------- */
+      .hero {
+        background:
+          radial-gradient(
+            circle at 85% 20%,
+            rgba(163, 177, 138, 0.3),
+            transparent 45%
+          ),
+          linear-gradient(
+            135deg,
+            var(--green-dark) 0%,
+            var(--green-evergreen) 65%,
+            var(--green-sage) 130%
+          );
+        color: #fff;
+        padding: 66px 22px 80px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 48px;
+        flex-wrap: wrap;
+      }
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.12);
+        padding: 5px 13px;
+        border-radius: 30px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+      }
+      .hero-text {
+        flex: 1 1 460px;
+      }
+      .hero-text h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        line-height: 1.08;
+        margin-bottom: 16px;
+      }
+      .hero-text h1 em {
+        font-style: italic;
+        color: var(--green-pastel);
+      }
+      .hero-text p {
+        font-size: 1.1rem;
+        opacity: 0.92;
+        max-width: 500px;
+        margin-bottom: 26px;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .hero-portrait {
+        flex: 0 0 240px;
+        display: flex;
+        justify-content: center;
+      }
+      .portrait-frame {
+        width: 230px;
+        height: 290px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        backdrop-filter: blur(6px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        box-shadow: var(--shadow-lg);
+      }
+      .portrait-frame .seal {
+        width: 80px;
+        height: 80px;
+      }
+      .portrait-frame .seal::after {
+        font-size: 1.5rem;
+      }
+      .portrait-frame span {
+        font-size: 0.8rem;
+        opacity: 0.85;
+        text-align: center;
+        padding: 0 18px;
+      }
+
+      /* stat strip */
+      .stat-strip {
+        display: flex;
+        gap: 0;
+        margin-top: 44px;
+        flex-wrap: wrap;
+        border-top: 1px solid rgba(255, 255, 255, 0.25);
+        padding-top: 22px;
+      }
+      .stat-strip div {
+        flex: 1 1 130px;
+        padding-right: 16px;
+      }
+      .stat-strip b {
+        display: block;
+        font-family: "Fraunces", serif;
+        font-size: 1.7rem;
+      }
+      .stat-strip span {
+        font-size: 0.76rem;
+        opacity: 0.8;
+      }
+
+      /* ---------- SECTION SHELL ---------- */
+      section.block {
+        padding: 56px 22px;
+      }
+      .section-head {
+        margin-bottom: 32px;
+        max-width: 620px;
+      }
+      .eyebrow {
+        font-size: 0.73rem;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--green-sage);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 24px;
+        height: 2px;
+        background: var(--green-pastel);
+      }
+      .section-head h2 {
+        font-size: 2rem;
+        margin-bottom: 8px;
+      }
+      .section-head p {
+        color: var(--muted);
+      }
+
+      /* ---------- COURSE CARDS ---------- */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+        gap: 20px;
+      }
+      .course-card {
+        background: var(--card);
+        border-radius: var(--r-md);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: 0.25s;
+        cursor: pointer;
+        border: 1px solid var(--line);
+      }
+      .course-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+      .course-thumb {
+        height: 120px;
+        display: flex;
+        align-items: flex-end;
+        padding: 12px 16px;
+        color: #fff;
+        font-weight: 700;
+        font-family: "Fraunces", serif;
+        font-size: 0.98rem;
+        position: relative;
+      }
+      .course-thumb .cat-badge {
+        position: absolute;
+        top: 10px;
+        left: 12px;
+        background: rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(4px);
+        padding: 3px 9px;
+        border-radius: 20px;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        font-family: "Inter";
+      }
+      .course-body {
+        padding: 16px 16px 18px;
+      }
+      .course-body .meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.76rem;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .progress-track {
+        background: var(--bg-deep);
+        border-radius: 20px;
+        height: 6px;
+        overflow: hidden;
+        margin-bottom: 12px;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--green-pastel),
+          var(--green-evergreen)
+        );
+        border-radius: 20px;
+      }
+
+      /* ---------- ABOUT / BIO ---------- */
+      .about-grid {
+        display: flex;
+        gap: 44px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+      }
+      .about-portrait {
+        flex: 0 0 220px;
+        text-align: center;
+      }
+      .about-portrait .seal {
+        width: 160px;
+        height: 160px;
+        margin: 0 auto 14px;
+      }
+      .about-portrait .seal::after {
+        font-size: 2.8rem;
+      }
+      .about-portrait h3 {
+        font-size: 1.15rem;
+      }
+      .about-portrait .role {
+        color: var(--green-sage);
+        font-weight: 600;
+        font-size: 0.84rem;
+      }
+      .about-text {
+        flex: 1 1 400px;
+      }
+      .about-text blockquote {
+        border-left: 4px solid var(--green-pastel);
+        padding-left: 18px;
+        font-style: italic;
+        color: var(--muted);
+        font-size: 1.04rem;
+        margin-bottom: 22px;
+      }
+      .pill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 6px;
+      }
+      .pill-list span {
+        background: var(--bg-deep);
+        border: 1px solid var(--line);
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+      .achieve-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 24px;
+      }
+      .achieve-grid h4 {
+        color: var(--green-evergreen);
+        font-size: 0.9rem;
+        margin-bottom: 4px;
+      }
+      .achieve-grid p {
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+
+      /* ---------- CONTACT ---------- */
+      .contact-grid {
+        display: flex;
+        gap: 34px;
+        flex-wrap: wrap;
+      }
+      .contact-form {
+        flex: 1 1 320px;
+        background: var(--card);
+        padding: 24px;
+        border-radius: var(--r-md);
+        box-shadow: var(--shadow);
+        border: 1px solid var(--line);
+      }
+      .contact-info {
+        flex: 1 1 260px;
+      }
+      .field {
+        margin-bottom: 14px;
+      }
+      .field label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+      .field input,
+      .field textarea,
+      .field select {
+        width: 100%;
+        padding: 10px 13px;
+        border: 1px solid var(--line);
+        border-radius: var(--r-sm);
+        font-family: inherit;
+        font-size: 0.9rem;
+        background: var(--card);
+        color: var(--text);
+        transition: 0.2s;
+      }
+      .field input:focus,
+      .field textarea:focus {
+        border-color: var(--green-sage);
+        outline: none;
+      }
+      .contact-item {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        align-items: flex-start;
+      }
+      .contact-item .ic {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--bg-deep);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .map-box {
+        margin-top: 8px;
+        height: 150px;
+        border-radius: var(--r-md);
+        background: repeating-linear-gradient(
+          45deg,
+          var(--bg-deep),
+          var(--bg-deep) 10px,
+          var(--bg) 10px,
+          var(--bg) 20px
+        );
+        border: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      /* ---------- FOOTER ---------- */
+      footer {
+        background: var(--green-dark);
+        color: #c7d8cf;
+        padding: 40px 22px 18px;
+        transition: background 0.35s ease;
+      }
+      .footer-grid {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        gap: 26px;
+        flex-wrap: wrap;
+        padding-bottom: 26px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .footer-grid h4 {
+        color: #fff;
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+      }
+      .footer-grid a {
+        display: block;
+        color: #b0c5b8;
+        text-decoration: none;
+        font-size: 0.83rem;
+        margin-bottom: 7px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .footer-grid a:hover {
+        color: #fff;
+      }
+      .footer-social {
+        max-width: 1280px;
+        margin: 16px auto 0;
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .footer-social a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        color: #d8f3dc;
+        font-size: 1.1rem;
+        transition: 0.25s;
+        text-decoration: none;
+      }
+      .footer-social a:hover {
+        background: var(--green-pastel);
+        color: #123524;
+        transform: translateY(-3px);
+      }
+      .footer-bottom {
+        max-width: 1280px;
+        margin: 12px auto 0;
+        text-align: center;
+        font-size: 0.76rem;
+        color: #8aa898;
+      }
+
+      /* ============================================================
+           AUTH MODAL
+        ============================================================ */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 20, 15, 0.6);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+      }
+      .modal-overlay.is-open {
+        display: flex;
+      }
+      .modal-box {
+        background: var(--card);
+        border-radius: var(--r-lg);
+        max-width: 380px;
+        width: 100%;
+        padding: 28px;
+        box-shadow: var(--shadow-lg);
+        position: relative;
+        color: var(--text);
+      }
+      .modal-close {
+        position: absolute;
+        top: 14px;
+        right: 16px;
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        cursor: pointer;
+        color: var(--muted);
+      }
+      .modal-box h3 {
+        margin-bottom: 3px;
+      }
+      .modal-box .sub {
+        color: var(--muted);
+        font-size: 0.82rem;
+        margin-bottom: 18px;
+      }
+      .demo-note {
+        font-size: 0.74rem;
+        color: var(--muted);
+        background: var(--bg-deep);
+        padding: 9px 11px;
+        border-radius: var(--r-sm);
+        margin-top: 12px;
+        border: 1px dashed var(--line);
+      }
+
+      /* ============================================================
+           DEDICATED ADMIN LOGIN PAGE
+        ============================================================ */
+      .admin-login-shell {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 36px 18px;
+        background:
+          radial-gradient(
+            circle at 20% 15%,
+            rgba(163, 177, 138, 0.2),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 85% 85%,
+            rgba(53, 94, 59, 0.3),
+            transparent 45%
+          ),
+          var(--admin-login-bg);
+      }
+      .admin-login-box {
+        width: 100%;
+        max-width: 400px;
+        background: var(--admin-login-card);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: var(--r-lg);
+        padding: 30px 28px;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+        color: var(--admin-login-text);
+      }
+      .admin-login-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .admin-login-head h3 {
+        color: #fff;
+        margin-bottom: 2px;
+      }
+      .admin-login-head .sub {
+        color: #8b98a5;
+        font-size: 0.8rem;
+      }
+      .admin-login-warning {
+        background: rgba(216, 243, 220, 0.1);
+        border: 1px solid rgba(216, 243, 220, 0.35);
+        color: #d8f3dc;
+        font-size: 0.76rem;
+        padding: 9px 11px;
+        border-radius: var(--r-sm);
+        margin-bottom: 20px;
+        line-height: 1.5;
+      }
+      .admin-login-box .field label {
+        color: #c7d8cf;
+      }
+      .admin-login-box .field input {
+        background: #0b121b;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #fff;
+      }
+      .admin-login-box .field input::placeholder {
+        color: #5c6773;
+      }
+      .admin-login-box .field input:focus {
+        border-color: var(--green-sage);
+        outline: none;
+      }
+      .admin-login-box .demo-note {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.14);
+        color: #9aa7b3;
+      }
+      .admin-login-error {
+        color: #ff9d91;
+        font-size: 0.78rem;
+        margin: -4px 0 12px;
+        min-height: 1px;
+      }
+      .admin-login-back {
+        display: block;
+        width: 100%;
+        text-align: center;
+        background: none;
+        border: none;
+        color: #8b98a5;
+        font-size: 0.8rem;
+        margin-top: 14px;
+        cursor: pointer;
+      }
+      .admin-login-back:hover {
+        color: #fff;
+      }
+
+      /* ============================================================
+           DASHBOARD SHELL
+        ============================================================ */
+      .dash-shell {
+        display: flex;
+        min-height: calc(100vh - 106px);
+      }
+      .sidebar {
+        width: 220px;
+        background: var(--green-dark);
+        color: #c7d8cf;
+        padding: 22px 14px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        transition: background 0.35s ease;
+      }
+      .sidebar .side-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 22px;
+        padding: 0 6px;
+      }
+      .sidebar .side-brand b {
+        color: #fff;
+        font-family: "Fraunces", serif;
+        font-size: 0.95rem;
+      }
+      .side-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 0.84rem;
+        font-weight: 600;
+        transition: 0.2s;
+        color: #c7d8cf;
+      }
+      .side-link .ic {
+        width: 18px;
+        text-align: center;
+      }
+      .side-link:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+      }
+      .side-link.is-active {
+        background: var(--green-evergreen);
+        color: #fff;
+      }
+      .sidebar hr {
+        border: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin: 12px 0;
+      }
+      .dash-main {
+        flex: 1;
+        padding: 28px 30px;
+        background: var(--bg);
+        overflow-x: hidden;
+        transition: background 0.35s ease;
+      }
+      .dash-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 22px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .dash-header h2 {
+        font-size: 1.6rem;
+      }
+      .dash-header .sub {
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+      .dash-page {
+        display: none;
+      }
+      .dash-page.is-active {
+        display: block;
+        animation: rise 0.3s ease;
+      }
+
+      /* widgets */
+      .widget-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 18px;
+        margin-bottom: 20px;
+      }
+      @media (max-width: 900px) {
+        .widget-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .panel {
+        background: var(--card);
+        border-radius: var(--r-md);
+        padding: 20px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--line);
+      }
+      .panel h3 {
+        font-size: 0.96rem;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .list-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.84rem;
+      }
+      .list-row:last-child {
+        border-bottom: none;
+      }
+      .list-row .tag {
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 20px;
+      }
+      .tag-live {
+        background: #fde3e0;
+        color: var(--danger);
+      }
+      .tag-upcoming {
+        background: #fbe9c8;
+        color: #8a5a17;
+      }
+      .tag-done {
+        background: #dcf0e4;
+        color: var(--success);
+      }
+      .mini-stat {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .mini-stat b {
+        font-size: 1.4rem;
+        font-family: "Fraunces", serif;
+      }
+      .mini-stat span {
+        font-size: 0.74rem;
+        color: var(--muted);
+      }
+
+      /* stat cards row */
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+      .stat-card {
+        background: var(--card);
+        border-radius: var(--r-md);
+        padding: 18px;
+        box-shadow: var(--shadow);
+        border-top: 4px solid var(--green-dark);
+      }
+      .stat-card.sg {
+        border-top-color: var(--green-sage);
+      }
+      .stat-card.ev {
+        border-top-color: var(--green-evergreen);
+      }
+      .stat-card.pl {
+        border-top-color: var(--green-pastel);
+      }
+      .stat-card b {
+        font-family: "Fraunces", serif;
+        font-size: 1.8rem;
+        display: block;
+      }
+      .stat-card span {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      /* tables */
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table.data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.84rem;
+      }
+      table.data-table th {
+        background: var(--green-dark);
+        color: #fff;
+        text-align: left;
+        padding: 10px 13px;
+        font-weight: 600;
+      }
+      table.data-table td {
+        padding: 10px 13px;
+        border-bottom: 1px solid var(--line);
+      }
+      table.data-table tr:hover td {
+        background: var(--bg-deep);
+      }
+      .dot-status {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 6px;
+      }
+      .dot-status.on {
+        background: var(--success);
+      }
+      .dot-status.off {
+        background: var(--muted);
+      }
+      .action-link {
+        color: var(--green-evergreen);
+        font-weight: 600;
+        font-size: 0.8rem;
+        cursor: pointer;
+        margin-right: 8px;
+        background: none;
+        border: none;
+      }
+      .action-link.danger {
+        color: var(--danger);
+      }
+
+      /* course detail player */
+      .player-shell {
+        background: var(--player-bg);
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        margin-bottom: 18px;
+        box-shadow: var(--shadow-lg);
+      }
+      .player-screen {
+        aspect-ratio: 16/9;
+        max-height: 440px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #1b2735, #101820);
+        color: #fff;
+        position: relative;
+        cursor: pointer;
+      }
+      .play-circle {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.95);
+        color: var(--green-dark);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        transition: 0.2s;
+        box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.08);
+      }
+      .play-circle:hover {
+        transform: scale(1.08);
+      }
+      .lesson-tag {
+        position: absolute;
+        top: 14px;
+        left: 16px;
+        background: rgba(255, 255, 255, 0.14);
+        padding: 4px 11px;
+        border-radius: 20px;
+        font-size: 0.73rem;
+        font-weight: 600;
+      }
+      .player-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        background: var(--player-controls-bg);
+        color: #fff;
+        font-size: 0.76rem;
+        flex-wrap: wrap;
+      }
+      .player-controls button {
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: #fff;
+        padding: 5px 11px;
+        border-radius: 20px;
+        font-size: 0.74rem;
+        cursor: pointer;
+      }
+      .player-controls button:hover {
+        background: rgba(255, 255, 255, 0.22);
+      }
+      .player-controls .spacer {
+        flex: 1;
+      }
+      .player-controls .track {
+        flex: 1;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+        position: relative;
+        min-width: 60px;
+      }
+      .player-controls .track::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 34%;
+        background: var(--green-pastel);
+        border-radius: 4px;
+      }
+
+      .tabbar {
+        display: flex;
+        gap: 4px;
+        border-bottom: 2px solid var(--line);
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+      }
+      .tabbar button {
+        padding: 10px 16px;
+        background: none;
+        border: none;
+        font-weight: 700;
+        font-size: 0.82rem;
+        color: var(--muted);
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -2px;
+        transition: 0.2s;
+      }
+      .tabbar button.is-active {
+        color: var(--green-evergreen);
+        border-bottom-color: var(--green-evergreen);
+      }
+      .tabpane {
+        display: none;
+      }
+      .tabpane.is-active {
+        display: block;
+        animation: rise 0.25s ease;
+      }
+      .file-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--card);
+        border: 1px solid var(--line);
+        padding: 12px 14px;
+        border-radius: var(--r-sm);
+        margin-bottom: 8px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .file-row .left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .file-ic {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        color: #fff;
+        flex-shrink: 0;
+      }
+      .file-ic.pdf {
+        background: var(--green-evergreen);
+      }
+      .file-ic.ppt {
+        background: var(--green-sage);
+        color: #1a2a10;
+      }
+      .file-ic.doc {
+        background: var(--green-dark);
+      }
+      .file-ic.zip {
+        background: var(--green-pastel);
+        color: #1a2a10;
+      }
+      .file-row .name {
+        font-weight: 600;
+        font-size: 0.86rem;
+      }
+      .file-row .size {
+        font-size: 0.74rem;
+        color: var(--muted);
+      }
+      .upload-box {
+        border: 2px dashed var(--line);
+        border-radius: var(--r-md);
+        padding: 24px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.84rem;
+        background: var(--card);
+        margin-top: 14px;
+      }
+      .quiz-q {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--r-md);
+        padding: 16px;
+        margin-bottom: 12px;
+      }
+      .quiz-q p.qtitle {
+        font-weight: 700;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+      }
+      .quiz-opt {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 0;
+        font-size: 0.85rem;
+      }
+
+      /* live class room */
+      .live-room {
+        background: linear-gradient(160deg, var(--live-bg-1), var(--live-bg-2));
+        border-radius: var(--r-lg);
+        padding: 36px;
+        color: #fff;
+        text-align: center;
+        min-height: 340px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+      }
+      .live-pulse {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 5px 14px;
+        border-radius: 30px;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+      .live-pulse .dotb {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--danger);
+        animation: pulse 1.4s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.6);
+        }
+        50% {
+          box-shadow: 0 0 0 12px rgba(192, 57, 43, 0);
+        }
+      }
+      .countdown {
+        font-family: "Fraunces", serif;
+        font-size: 2.3rem;
+        font-weight: 700;
+        color: var(--green-pastel);
+        letter-spacing: 1px;
+      }
+      .live-tools {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 8px;
+      }
+      .live-tools button {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        padding: 8px 14px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        cursor: pointer;
+      }
+      .live-tools button:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      /* profile */
+      .profile-card {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      .profile-card .seal {
+        width: 80px;
+        height: 80px;
+      }
+      .profile-card .seal::after {
+        font-size: 1.4rem;
+      }
+
+      /* toast */
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--green-dark);
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: var(--r-sm);
+        box-shadow: var(--shadow-lg);
+        font-size: 0.84rem;
+        z-index: 3000;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: 0.3s;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* responsive */
+      @media (max-width: 860px) {
+        .nav-links {
+          display: none;
+        }
+        .mobile-toggle {
+          display: block;
+        }
+        .dash-shell {
+          flex-direction: column;
+        }
+        .sidebar {
+          width: 100%;
+          flex-direction: row;
+          overflow-x: auto;
+          padding: 12px 10px;
+          gap: 2px;
+        }
+        .sidebar hr {
+          display: none;
+        }
+        .sidebar .side-brand {
+          display: none;
+        }
+        .side-link {
+          padding: 8px 10px;
+          font-size: 0.76rem;
+          white-space: nowrap;
+          border-radius: 8px;
+        }
+        .hero-text h1 {
+          font-size: 2rem;
+        }
+        .hero-inner {
+          gap: 28px;
+        }
+        .topbar-inner {
+          padding: 10px 14px;
+          gap: 10px;
+        }
+        .brand-name {
+          font-size: 0.9rem;
+        }
+        .disclaimer-bar {
+          font-size: 0.72rem;
+          padding: 6px 10px;
+          min-height: 32px;
+        }
+        .topbar {
+          top: 32px;
+        }
+        .footer-social a {
+          width: 34px;
+          height: 34px;
+          font-size: 0.95rem;
+        }
+        .dash-main {
+          padding: 16px 14px;
+        }
+        .about-portrait {
+          flex: 0 0 100%;
+          text-align: center;
+        }
+        .about-portrait .seal {
+          width: 100px;
+          height: 100px;
+        }
+        .about-portrait .seal::after {
+          font-size: 1.8rem;
+        }
+      }
+      @media (max-width: 480px) {
+        .hero {
+          padding: 40px 14px 50px;
+        }
+        .hero-text h1 {
+          font-size: 1.6rem;
+        }
+        .hero-text p {
+          font-size: 0.92rem;
+        }
+        .btn {
+          padding: 7px 13px;
+          font-size: 0.76rem;
+        }
+        .stat-strip b {
+          font-size: 1.3rem;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .footer-grid {
+          flex-direction: column;
+          gap: 18px;
+        }
+        .contact-grid {
+          flex-direction: column;
+        }
+        .topbar-inner {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .nav-cta {
+          flex-wrap: wrap;
+          gap: 4px;
+        }
+        .theme-toggle {
+          width: 30px;
+          height: 30px;
+          font-size: 0.85rem;
+        }
+        .disclaimer-bar {
+          font-size: 0.68rem;
+          min-height: 28px;
+        }
+        .topbar {
+          top: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============================================================
+         DISCLAIMER BAR — sticky at very top
+    ============================================================ -->
+    <div class="disclaimer-bar" id="disclaimerBar">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <span
+        ><strong>⚠️ Disclaimer:</strong> This is a
+        <strong>fake/demo website</strong> created for demonstration purposes
+        only. Dr. Jess Academy does not exist.</span
+      >
+      <button
+        class="dismiss-btn"
+        onclick="dismissDisclaimer()"
+        aria-label="Dismiss disclaimer"
+      >
+        ✕ Dismiss
+      </button>
+    </div>
+
+    <!-- ============================================================
+         PUBLIC TOPBAR
+    ============================================================ -->
+    <div class="topbar" id="publicTopbar">
+      <div class="topbar-inner">
+        <div class="brand" onclick="showPublic('home')">
+          <div class="seal"></div>
+          <div class="brand-name">Dr. Jess<span>Learning Academy</span></div>
+        </div>
+        <nav class="nav-links" id="publicNav">
+          <button
+            onclick="showPublic('home')"
+            data-nav="home"
+            class="is-active"
+          >
+            Home
+          </button>
+          <button onclick="showPublic('about')" data-nav="about">About</button>
+          <button onclick="showPublic('courses')" data-nav="courses">
+            Courses
+          </button>
+          <button onclick="showPublic('contact')" data-nav="contact">
+            Contact
+          </button>
+        </nav>
+        <div class="nav-cta">
+          <button
+            class="theme-toggle"
+            onclick="toggleTheme()"
+            title="Toggle Dark/Light Mode"
+            aria-label="Toggle theme"
+          >
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+          </button>
+          <button class="btn btn-green btn-sm" onclick="openAuth()">
+            Student Login
+          </button>
+          <button
+            class="staff-link"
+            onclick="showAdminLogin()"
+            title="Administrator access"
+          >
+            Staff
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         PUBLIC: HOME
+    ============================================================ -->
+    <div class="page is-active" id="page-home">
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-text">
+            <span class="hero-eyebrow"
+              >🎓 Cyber Security · Research · Data Analysis</span
+            >
+            <h1>Learn From Anywhere,<br /><em>Taught With Purpose.</em></h1>
+            <p>
+              Join Dr. Jess's online academy for recorded lectures, live
+              classes, downloadable notes, and hands-on assignments — built for
+              students and researchers who want more than a video playlist.
+            </p>
+            <div class="hero-btns">
+              <button class="btn btn-pastel" onclick="showPublic('courses')">
+                Browse Courses
+              </button>
+              <button class="btn btn-outline-white" onclick="openAuth()">
+                Student Login
+              </button>
+            </div>
+            <div class="stat-strip">
+              <div><b>8</b><span>Active Courses</span></div>
+              <div><b>1,240+</b><span>Students Taught</span></div>
+              <div><b>96%</b><span>Completion Rate</span></div>
+              <div><b>Fri 3PM</b><span>Next Live Class</span></div>
+            </div>
+          </div>
+          <div class="hero-portrait">
+            <div class="portrait-frame">
+              <div class="seal"></div>
+              <span>Dr. Jess<br />Educator &amp; Researcher</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">What you'll study</div>
+            <h2>Courses built for real skill</h2>
+            <p>
+              Every course pairs recorded lectures with notes, downloadable
+              resources, graded assignments, and live sessions.
+            </p>
+          </div>
+          <div class="grid" id="homeCourseGrid"></div>
+        </div>
+      </section>
+
+      <section class="block" style="background: var(--bg-deep)">
+        <div class="wrap about-grid">
+          <div class="about-portrait">
+            <div class="seal lg"></div>
+            <h3>Dr. Jess</h3>
+            <div class="role">Educator · Researcher · Mentor</div>
+          </div>
+          <div class="about-text">
+            <blockquote>
+              Dr. Jess is an experienced educator and researcher dedicated to
+              empowering students through quality online education — delivering
+              engaging lectures, practical learning experiences, and mentorship
+              across academic disciplines.
+            </blockquote>
+            <button class="btn btn-green btn-sm" onclick="showPublic('about')">
+              Read Full Bio →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="wrap">
+          <div
+            class="panel"
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              flex-wrap: wrap;
+              gap: 14px;
+              background: linear-gradient(
+                135deg,
+                var(--green-dark),
+                var(--green-evergreen)
+              );
+              color: #fff;
+              border: none;
+            "
+          >
+            <div>
+              <h3 style="color: #fff; margin-bottom: 3px">
+                Next Live Class: Ethical Hacking — Module 3
+              </h3>
+              <div style="opacity: 0.85; font-size: 0.84rem">
+                Friday · 3:00 PM · Hosted live with Q&amp;A
+              </div>
+            </div>
+            <button class="btn btn-pastel" onclick="openAuth()">
+              Join as Student
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================
+         PUBLIC: ABOUT
+    ============================================================ -->
+    <div class="page" id="page-about">
+      <section class="block">
+        <div class="wrap about-grid">
+          <div class="about-portrait">
+            <div class="seal lg"></div>
+            <h3>Dr. Jess</h3>
+            <div class="role">Educator · Researcher · Mentor</div>
+            <div
+              class="pill-list"
+              style="justify-content: center; margin-top: 12px"
+            >
+              <span>PhD, Information Systems</span>
+            </div>
+          </div>
+          <div class="about-text">
+            <div class="eyebrow">About</div>
+            <h2 style="margin-bottom: 14px">Meet Dr. Jess</h2>
+            <blockquote>
+              Dr. Jess is an experienced educator and researcher dedicated to
+              empowering students through quality online education. With years
+              of teaching experience, she specializes in delivering engaging
+              lectures, practical learning experiences, and mentorship across
+              various academic disciplines. Her mission is to make learning
+              accessible, interactive, and impactful for students worldwide.
+            </blockquote>
+            <div class="achieve-grid">
+              <div>
+                <h4>Qualifications</h4>
+                <p>
+                  PhD in Information Systems; postgraduate training in Cyber
+                  Security &amp; Research Methodology.
+                </p>
+              </div>
+              <div>
+                <h4>Research Interests</h4>
+                <p>
+                  Information security frameworks, digital forensics, applied
+                  data analysis.
+                </p>
+              </div>
+              <div>
+                <h4>Publications</h4>
+                <p>
+                  Multiple peer-reviewed papers on risk frameworks and secure
+                  systems design.
+                </p>
+              </div>
+              <div>
+                <h4>Professional Memberships</h4>
+                <p>
+                  Member of several academic and cyber-security professional
+                  bodies.
+                </p>
+              </div>
+            </div>
+            <div class="pill-list">
+              <span>🏆 Certified Ethical Hacker</span
+              ><span>🏆 Best Online Educator 2024</span
+              ><span>🏆 Research Excellence Award</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================
+         PUBLIC: COURSES (catalog)
+    ============================================================ -->
+    <div class="page" id="page-courses">
+      <section class="block">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">Catalog</div>
+            <h2>All courses</h2>
+            <p>
+              Sign in to track progress, download resources, and join live
+              sessions.
+            </p>
+          </div>
+          <div class="grid" id="catalogGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================
+         PUBLIC: CONTACT
+    ============================================================ -->
+    <div class="page" id="page-contact">
+      <section class="block">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">Get in touch</div>
+            <h2>Contact the academy</h2>
+          </div>
+          <div class="contact-grid">
+            <form
+              class="contact-form"
+              onsubmit="
+                event.preventDefault();
+                toast('Message sent — Dr. Jess will reply within 24 hours.');
+              "
+            >
+              <div class="field">
+                <label>Full name</label
+                ><input required placeholder="Your name" />
+              </div>
+              <div class="field">
+                <label>Email</label
+                ><input required type="email" placeholder="you@email.com" />
+              </div>
+              <div class="field">
+                <label>Message</label
+                ><textarea
+                  required
+                  rows="4"
+                  placeholder="How can we help?"
+                ></textarea>
+              </div>
+              <button
+                class="btn btn-green"
+                style="width: 100%; justify-content: center"
+              >
+                Send Message
+              </button>
+            </form>
+            <div class="contact-info">
+              <div class="contact-item">
+                <div class="ic">✉️</div>
+                <div>
+                  <b>Email</b><br /><span
+                    style="color: var(--muted); font-size: 0.84rem"
+                    >contact@drjess-academy.com</span
+                  >
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="ic">📞</div>
+                <div>
+                  <b>Phone</b><br /><span
+                    style="color: var(--muted); font-size: 0.84rem"
+                    >+234 800 000 0000</span
+                  >
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="ic">📍</div>
+                <div>
+                  <b>Office</b><br /><span
+                    style="color: var(--muted); font-size: 0.84rem"
+                    >Academic Innovation Hub, Suite 4</span
+                  >
+                </div>
+              </div>
+              <div class="map-box">Map preview</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================
+         SHARED PUBLIC FOOTER
+    ============================================================ -->
+    <footer id="publicFooter">
+      <div class="footer-grid">
+        <div>
+          <h4>Dr. Jess Academy</h4>
+          <a onclick="showPublic('home')">Home</a>
+          <a onclick="showPublic('about')">About Dr. Jess</a>
+          <a onclick="showPublic('courses')">Courses</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a onclick="showPublic('contact')">Contact</a>
+          <a onclick="toast('Privacy Policy would open here.')"
+            >Privacy Policy</a
+          >
+          <a onclick="toast('Terms would open here.')">Terms of Service</a>
+        </div>
+        <div>
+          <h4>Access</h4>
+          <a onclick="openAuth()">Student Login</a>
+          <a onclick="showAdminLogin()">Administrator Access</a>
+        </div>
+      </div>
+      <div class="footer-social">
+        <a
+          href="https://github.com/jess269-bot"
+          target="_blank"
+          rel="noopener"
+          title="GitHub"
+          aria-label="GitHub"
+          ><i class="fa-brands fa-github"></i
+        ></a>
+        <a
+          href="https://linkedin.com/in/jessica-adewumi-74277a3a9/"
+          target="_blank"
+          rel="noopener"
+          title="LinkedIn"
+          aria-label="LinkedIn"
+          ><i class="fa-brands fa-linkedin-in"></i
+        ></a>
+        <a
+          href="https://wa.me/+2349051738847"
+          target="_blank"
+          rel="noopener"
+          title="WhatsApp"
+          aria-label="WhatsApp"
+          ><i class="fa-brands fa-whatsapp"></i
+        ></a>
+        <a
+          href="https://jexxie-web.netlify.app/"
+          target="_blank"
+          rel="noopener"
+          title="Personal Website"
+          aria-label="Personal Website"
+          ><i class="fa-solid fa-globe"></i
+        ></a>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Dr. Jess Learning Academy — Demo Website. All Rights
+        Reserved.
+      </div>
+    </footer>
+
+    <!-- ============================================================
+         AUTH MODAL
+    ============================================================ -->
+    <div class="modal-overlay" id="authModal">
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeAuth()">✕</button>
+        <h3>Student Login</h3>
+        <div class="sub">Welcome back — sign in to continue learning.</div>
+        <form onsubmit="doLogin(event)">
+          <div class="field">
+            <label>Email</label
+            ><input type="email" placeholder="you@email.com" required />
+          </div>
+          <div class="field">
+            <label>Password</label
+            ><input type="password" placeholder="••••••••" required />
+          </div>
+          <button
+            class="btn btn-green"
+            style="width: 100%; justify-content: center"
+          >
+            Log In
+          </button>
+        </form>
+        <div class="demo-note">
+          Demo mode: any email/password logs you into the sample dashboard.
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         ADMIN LOGIN (separate, stricter page)
+    ============================================================ -->
+    <div class="page" id="page-adminlogin">
+      <div class="admin-login-shell">
+        <div class="admin-login-box">
+          <div class="admin-login-head">
+            <div class="seal" style="width: 52px; height: 52px"></div>
+            <div>
+              <h3>Administrator Access</h3>
+              <div class="sub">
+                Restricted to authorized academy staff only.
+              </div>
+            </div>
+          </div>
+          <div class="admin-login-warning">
+            🔒 This area is monitored. Unauthorized access attempts are logged.
+          </div>
+          <form onsubmit="doAdminLogin(event)">
+            <div class="field">
+              <label>Administrator Email</label>
+              <input
+                type="email"
+                id="adminEmail"
+                placeholder="admin@drjess-academy.com"
+                required
+                autocomplete="username"
+              />
+            </div>
+            <div class="field">
+              <label>Password</label>
+              <input
+                type="password"
+                id="adminPassword"
+                placeholder="••••••••"
+                required
+                autocomplete="current-password"
+              />
+            </div>
+            <div class="field">
+              <label
+                >Security Code
+                <span style="color: #8b98a5; font-weight: 500"
+                  >(sent to your registered device)</span
+                ></label
+              >
+              <input
+                type="text"
+                id="adminCode"
+                placeholder="6-digit code"
+                maxlength="6"
+                inputmode="numeric"
+                required
+              />
+            </div>
+            <div id="adminLoginError" class="admin-login-error"></div>
+            <button
+              class="btn btn-sage"
+              style="width: 100%; justify-content: center"
+            >
+              Sign In as Administrator
+            </button>
+          </form>
+          <div class="demo-note">
+            Demo mode: enter any email, password, and 6-digit code to continue.
+          </div>
+          <button class="admin-login-back" onclick="showPublic('home')">
+            ← Back to main site
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         STUDENT PORTAL
+    ============================================================ -->
+    <div class="page" id="page-student">
+      <div class="topbar">
+        <div class="topbar-inner">
+          <div class="brand" onclick="showStudent('dashboard')">
+            <div class="seal"></div>
+            <div class="brand-name">Dr. Jess<span>Student Portal</span></div>
+          </div>
+          <div class="nav-cta">
+            <button
+              class="theme-toggle"
+              onclick="toggleTheme()"
+              title="Toggle Dark/Light Mode"
+              aria-label="Toggle theme"
+            >
+              <i class="fa-solid fa-moon" id="themeIcon2"></i>
+            </button>
+            <div class="user-chip">
+              <div class="dot">JS</div>
+              Jamie Salako
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="logout()">
+              Log Out
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="dash-shell">
+        <div class="sidebar">
+          <div class="side-brand"><b>Menu</b></div>
+          <div
+            class="side-link is-active"
+            data-sp="dashboard"
+            onclick="showStudent('dashboard')"
+          >
+            <span class="ic">🏠</span>Dashboard
+          </div>
+          <div
+            class="side-link"
+            data-sp="courses"
+            onclick="showStudent('courses')"
+          >
+            <span class="ic">📚</span>My Courses
+          </div>
+          <div class="side-link" data-sp="live" onclick="showStudent('live')">
+            <span class="ic">🔴</span>Live Classes
+          </div>
+          <div
+            class="side-link"
+            data-sp="resources"
+            onclick="showStudent('resources')"
+          >
+            <span class="ic">📁</span>Resources
+          </div>
+          <div
+            class="side-link"
+            data-sp="profile"
+            onclick="showStudent('profile')"
+          >
+            <span class="ic">👤</span>Profile
+          </div>
+          <hr />
+          <div class="side-link" onclick="showPublic('home')">
+            <span class="ic">←</span>Back to site
+          </div>
+        </div>
+        <div class="dash-main">
+          <!-- Student Dashboard -->
+          <div class="dash-page is-active" data-spp="dashboard">
+            <div class="dash-header">
+              <div>
+                <h2>Welcome back, Jamie 👋</h2>
+                <div class="sub">
+                  Here's what's happening in your courses today.
+                </div>
+              </div>
+            </div>
+            <div class="widget-grid">
+              <div class="panel">
+                <h3>📈 Your Progress</h3>
+                <div id="studentProgressList"></div>
+              </div>
+              <div class="panel">
+                <h3>🔴 Upcoming Live Class</h3>
+                <p style="font-weight: 700; margin-bottom: 3px">
+                  Ethical Hacking — Module 3
+                </p>
+                <p
+                  class="sub"
+                  style="
+                    color: var(--muted);
+                    font-size: 0.82rem;
+                    margin-bottom: 12px;
+                  "
+                >
+                  Friday · 3:00 PM
+                </p>
+                <button
+                  class="btn btn-sage btn-sm"
+                  style="width: 100%; justify-content: center"
+                  onclick="showStudent('live')"
+                >
+                  Go to Live Room
+                </button>
+              </div>
+            </div>
+            <div class="widget-grid">
+              <div class="panel">
+                <h3>▶️ Continue Watching</h3>
+                <div class="list-row">
+                  <span>Cyber Security 101 — Lesson 4: Firewalls</span
+                  ><button class="action-link" onclick="openCourse('cyber')">
+                    Resume
+                  </button>
+                </div>
+                <div class="list-row">
+                  <span>Digital Forensics — Lesson 2: Chain of Custody</span
+                  ><button
+                    class="action-link"
+                    onclick="openCourse('forensics')"
+                  >
+                    Resume
+                  </button>
+                </div>
+              </div>
+              <div class="panel">
+                <h3>📣 Announcements</h3>
+                <div class="list-row">
+                  <span>Tomorrow's class starts at 2PM.</span>
+                </div>
+                <div class="list-row">
+                  <span>New resource uploaded in Network Security.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Student Courses -->
+          <div class="dash-page" data-spp="courses">
+            <div class="dash-header">
+              <div>
+                <h2>My Courses</h2>
+                <div class="sub">Pick up where you left off.</div>
+              </div>
+            </div>
+            <div class="grid" id="studentCourseGrid"></div>
+          </div>
+
+          <!-- Student Live -->
+          <div class="dash-page" data-spp="live">
+            <div class="dash-header">
+              <div>
+                <h2>Live Classes</h2>
+                <div class="sub">Join sessions in real time.</div>
+              </div>
+            </div>
+            <div class="live-room" id="liveRoomStudent">
+              <div class="live-pulse">
+                <span class="dotb"></span> Not yet live
+              </div>
+              <div>Next Class Starts Friday 3:00 PM</div>
+              <div class="countdown" id="countdownStudent">02d : 14h : 22m</div>
+              <div class="live-tools">
+                <button
+                  onclick="toast('You will be notified when class goes live.')"
+                >
+                  🔔 Notify Me
+                </button>
+                <button onclick="goLive()">▶️ Simulate: Go Live</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Student Resources -->
+          <div class="dash-page" data-spp="resources">
+            <div class="dash-header">
+              <div>
+                <h2>Resources</h2>
+                <div class="sub">
+                  All downloadable files across your courses.
+                </div>
+              </div>
+            </div>
+            <div id="resourceListStudent"></div>
+          </div>
+
+          <!-- Student Profile -->
+          <div class="dash-page" data-spp="profile">
+            <div class="dash-header">
+              <div><h2>My Profile</h2></div>
+            </div>
+            <div class="panel">
+              <div class="profile-card">
+                <div class="seal"></div>
+                <div>
+                  <h3 style="margin-bottom: 2px">Jamie Salako</h3>
+                  <div style="color: var(--muted); font-size: 0.84rem">
+                    Student ID: DOA-2026-0148
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label>Email</label
+                ><input value="jamie.salako@email.com" readonly />
+              </div>
+              <div class="field">
+                <label>Enrolled Courses</label
+                ><input value="4 courses" readonly />
+              </div>
+              <div class="field">
+                <label>Certificates Earned</label
+                ><input value="2 certificates" readonly />
+              </div>
+              <button
+                class="btn btn-ghost btn-sm"
+                onclick="toast('Password reset link sent to your email.')"
+              >
+                Change Password
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         COURSE DETAIL (shared)
+    ============================================================ -->
+    <div class="page" id="page-coursedetail">
+      <div class="topbar">
+        <div class="topbar-inner">
+          <div class="brand" onclick="showStudent('courses')">
+            <div class="seal"></div>
+            <div class="brand-name">Dr. Jess<span>Course Player</span></div>
+          </div>
+          <div class="nav-cta">
+            <button
+              class="btn btn-ghost btn-sm"
+              onclick="showStudent('courses')"
+            >
+              ← Back to My Courses
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap" style="padding: 28px 22px">
+        <h2 id="courseDetailTitle" style="margin-bottom: 3px">
+          Cyber Security 101
+        </h2>
+        <p
+          style="color: var(--muted); margin-bottom: 18px"
+          id="courseDetailLesson"
+        >
+          Lesson 4: Firewalls &amp; Perimeter Defense
+        </p>
+
+        <div class="player-shell">
+          <div
+            class="player-screen"
+            onclick="toast('▶️ Playing lesson video...')"
+          >
+            <div class="lesson-tag">Lesson 4 of 12</div>
+            <div class="play-circle">▶</div>
+          </div>
+          <div class="player-controls">
+            <button>⏮ -10s</button><button>⏸ Pause</button
+            ><button>+10s ⏭</button>
+            <div class="track"></div>
+            <button>1x Speed</button><button>⛶ Fullscreen</button>
+          </div>
+        </div>
+
+        <div class="tabbar">
+          <button
+            class="is-active"
+            data-tab="notes"
+            onclick="switchTab('notes')"
+          >
+            📄 Notes
+          </button>
+          <button data-tab="resources" onclick="switchTab('resources')">
+            📁 Resources
+          </button>
+          <button data-tab="assignment" onclick="switchTab('assignment')">
+            📤 Assignment
+          </button>
+          <button data-tab="quiz" onclick="switchTab('quiz')">📝 Quiz</button>
+        </div>
+
+        <div class="tabpane is-active" data-pane="notes">
+          <div class="panel">
+            <h3>Lesson Notes</h3>
+            <p
+              style="
+                color: var(--muted);
+                font-size: 0.86rem;
+                margin-bottom: 12px;
+              "
+            >
+              Firewalls filter traffic based on defined security rules. This
+              lesson covers packet filtering, stateful inspection, and perimeter
+              design principles used in modern network defense.
+            </p>
+            <div class="file-row">
+              <div class="left">
+                <div class="file-ic pdf">PDF</div>
+                <div>
+                  <div class="name">Lesson 4 Notes — Firewalls.pdf</div>
+                  <div class="size">1.2 MB</div>
+                </div>
+              </div>
+              <button
+                class="btn btn-ghost btn-sm"
+                onclick="toast('Downloading notes...')"
+              >
+                Download
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabpane" data-pane="resources">
+          <div class="panel">
+            <h3>Course Resources</h3>
+            <div class="file-row">
+              <div class="left">
+                <div class="file-ic ppt">PPT</div>
+                <div>
+                  <div class="name">Slides — Perimeter Defense.pptx</div>
+                  <div class="size">3.4 MB</div>
+                </div>
+              </div>
+              <button
+                class="btn btn-ghost btn-sm"
+                onclick="toast('Downloading slides...')"
+              >
+                Download
+              </button>
+            </div>
+            <div class="file-row">
+              <div class="left">
+                <div class="file-ic doc">DOC</div>
+                <div>
+                  <div class="name">Reading — Firewall Standards.docx</div>
+                  <div class="size">640 KB</div>
+                </div>
+              </div>
+              <button
+                class="btn btn-ghost btn-sm"
+                onclick="toast('Downloading document...')"
+              >
+                Download
+              </button>
+            </div>
+            <div class="file-row">
+              <div class="left">
+                <div class="file-ic zip">ZIP</div>
+                <div>
+                  <div class="name">Practical Files — Lab04.zip</div>
+                  <div class="size">8.1 MB</div>
+                </div>
+              </div>
+              <button
+                class="btn btn-ghost btn-sm"
+                onclick="toast('Downloading practical files...')"
+              >
+                Download
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabpane" data-pane="assignment">
+          <div class="panel">
+            <h3>Assignment: Firewall Rule Design</h3>
+            <p
+              style="
+                color: var(--muted);
+                font-size: 0.86rem;
+                margin-bottom: 4px;
+              "
+            >
+              Submit a PDF, Word doc, ZIP, or image of your firewall rule set.
+              Due Friday 11:59 PM.
+            </p>
+            <div class="upload-box">
+              📤 Drag &amp; drop your file here, or
+              <b style="color: var(--green-evergreen)">browse</b> to upload<br /><span
+                style="font-size: 0.73rem"
+                >Accepted: PDF, DOCX, ZIP, PNG, JPG</span
+              >
+            </div>
+            <button
+              class="btn btn-green btn-sm"
+              style="margin-top: 12px"
+              onclick="
+                toast('Assignment submitted — your teacher will be notified.')
+              "
+            >
+              Submit Assignment
+            </button>
+          </div>
+        </div>
+
+        <div class="tabpane" data-pane="quiz">
+          <div class="panel">
+            <h3>Quiz: Firewalls Basics</h3>
+            <div class="quiz-q">
+              <p class="qtitle">
+                1. What is the primary purpose of a firewall?
+              </p>
+              <div class="quiz-opt">
+                <input type="radio" name="q1" /> Filtering network traffic by
+                rules
+              </div>
+              <div class="quiz-opt">
+                <input type="radio" name="q1" /> Increasing internet speed
+              </div>
+              <div class="quiz-opt">
+                <input type="radio" name="q1" /> Storing user passwords
+              </div>
+            </div>
+            <div class="quiz-q">
+              <p class="qtitle">
+                2. Stateful inspection tracks the state of active connections.
+              </p>
+              <div class="quiz-opt"><input type="radio" name="q2" /> True</div>
+              <div class="quiz-opt"><input type="radio" name="q2" /> False</div>
+            </div>
+            <div class="quiz-q">
+              <p class="qtitle">
+                3. Briefly describe one limitation of perimeter-only defense.
+              </p>
+              <textarea
+                rows="2"
+                style="
+                  width: 100%;
+                  border: 1px solid var(--line);
+                  border-radius: 8px;
+                  padding: 9px;
+                  font-family: inherit;
+                  background: var(--card);
+                  color: var(--text);
+                "
+                placeholder="Your answer..."
+              ></textarea>
+            </div>
+            <button
+              class="btn btn-sage btn-sm"
+              onclick="
+                toast(
+                  'Quiz submitted — multiple choice graded automatically, essay pending review.',
+                )
+              "
+            >
+              Submit Quiz
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         ADMIN PORTAL
+    ============================================================ -->
+    <div class="page" id="page-admin">
+      <div class="topbar">
+        <div class="topbar-inner">
+          <div class="brand" onclick="showAdmin('dashboard')">
+            <div class="seal"></div>
+            <div class="brand-name">Dr. Jess<span>Admin Portal</span></div>
+          </div>
+          <div class="nav-cta">
+            <button
+              class="theme-toggle"
+              onclick="toggleTheme()"
+              title="Toggle Dark/Light Mode"
+              aria-label="Toggle theme"
+            >
+              <i class="fa-solid fa-moon" id="themeIcon3"></i>
+            </button>
+            <div class="user-chip">
+              <div class="dot" style="background: var(--green-evergreen)">
+                DJ
+              </div>
+              Dr. Jess
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="logout()">
+              Log Out
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="dash-shell">
+        <div class="sidebar">
+          <div class="side-brand"><b>Admin Menu</b></div>
+          <div
+            class="side-link is-active"
+            data-ap="dashboard"
+            onclick="showAdmin('dashboard')"
+          >
+            <span class="ic">📊</span>Dashboard
+          </div>
+          <div
+            class="side-link"
+            data-ap="students"
+            onclick="showAdmin('students')"
+          >
+            <span class="ic">🧑‍🎓</span>Manage Students
+          </div>
+          <div
+            class="side-link"
+            data-ap="courses"
+            onclick="showAdmin('courses')"
+          >
+            <span class="ic">📚</span>Manage Courses
+          </div>
+          <div class="side-link" data-ap="live" onclick="showAdmin('live')">
+            <span class="ic">🎥</span>Live Class Manager
+          </div>
+          <div
+            class="side-link"
+            data-ap="assignments"
+            onclick="showAdmin('assignments')"
+          >
+            <span class="ic">📝</span>Assignments
+          </div>
+          <div
+            class="side-link"
+            data-ap="messages"
+            onclick="showAdmin('messages')"
+          >
+            <span class="ic">📣</span>Messages
+          </div>
+          <div
+            class="side-link"
+            data-ap="analytics"
+            onclick="showAdmin('analytics')"
+          >
+            <span class="ic">📈</span>Analytics
+          </div>
+          <hr />
+          <div class="side-link" onclick="showPublic('home')">
+            <span class="ic">←</span>Back to site
+          </div>
+        </div>
+        <div class="dash-main">
+          <!-- Admin Dashboard -->
+          <div class="dash-page is-active" data-app="dashboard">
+            <div class="dash-header">
+              <div>
+                <h2>Admin Dashboard</h2>
+                <div class="sub">Overview of your academy.</div>
+              </div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-card">
+                <b>1,240</b><span>Total Students</span>
+              </div>
+              <div class="stat-card sg">
+                <b>8</b><span>Active Courses</span>
+              </div>
+              <div class="stat-card ev">
+                <b>3</b><span>Live Classes This Week</span>
+              </div>
+              <div class="stat-card pl">
+                <b>27</b><span>Assignments Pending</span>
+              </div>
+            </div>
+            <div class="widget-grid">
+              <div class="panel">
+                <h3>📥 Recent Submissions</h3>
+                <div class="list-row">
+                  <span>Amaka O. — Firewall Rule Design</span
+                  ><span class="tag tag-upcoming">Pending</span>
+                </div>
+                <div class="list-row">
+                  <span>Tunde F. — Forensics Case Report</span
+                  ><span class="tag tag-upcoming">Pending</span>
+                </div>
+                <div class="list-row">
+                  <span>Chidi E. — Research Proposal Draft</span
+                  ><span class="tag tag-done">Graded</span>
+                </div>
+              </div>
+              <div class="panel">
+                <h3>🔔 Notifications</h3>
+                <div class="list-row">
+                  <span>12 new sign-ups this week</span>
+                </div>
+                <div class="list-row">
+                  <span>Live class scheduled for Friday</span>
+                </div>
+                <div class="list-row">
+                  <span>Revenue up 8% this month</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin: Manage Students -->
+          <div class="dash-page" data-app="students">
+            <div class="dash-header">
+              <div>
+                <h2>Manage Students</h2>
+                <div class="sub">1,240 enrolled students.</div>
+              </div>
+              <button
+                class="btn btn-green btn-sm"
+                onclick="toast('New student form would open here.')"
+              >
+                + Add Student
+              </button>
+            </div>
+            <div class="panel">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Courses</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="studentTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin: Manage Courses -->
+          <div class="dash-page" data-app="courses">
+            <div class="dash-header">
+              <div>
+                <h2>Manage Courses</h2>
+                <div class="sub">Create and organize course content.</div>
+              </div>
+              <button
+                class="btn btn-green btn-sm"
+                onclick="
+                  toast(
+                    'Course creation form would open here — upload video, PDFs, slides, and organize into modules & lessons.',
+                  )
+                "
+              >
+                + Create Course
+              </button>
+            </div>
+            <div class="grid" id="adminCourseGrid"></div>
+          </div>
+
+          <!-- Admin: Live Class Manager -->
+          <div class="dash-page" data-app="live">
+            <div class="dash-header">
+              <div>
+                <h2>Live Class Manager</h2>
+                <div class="sub">Schedule and run live sessions.</div>
+              </div>
+            </div>
+            <div class="widget-grid">
+              <div class="panel">
+                <h3>Schedule a Class</h3>
+                <div class="field">
+                  <label>Course</label
+                  ><select>
+                    <option>Ethical Hacking</option>
+                    <option>Cyber Security 101</option>
+                    <option>Digital Forensics</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Date</label><input type="date" />
+                </div>
+                <div class="field">
+                  <label>Time</label><input type="time" />
+                </div>
+                <div class="field">
+                  <label>Duration (minutes)</label
+                  ><input type="number" value="60" />
+                </div>
+                <button
+                  class="btn btn-sage btn-sm"
+                  style="width: 100%; justify-content: center"
+                  onclick="
+                    toast('Live class scheduled — students will be notified.')
+                  "
+                >
+                  Schedule Class
+                </button>
+              </div>
+              <div class="panel">
+                <h3>Session Controls</h3>
+                <p
+                  style="
+                    color: var(--muted);
+                    font-size: 0.84rem;
+                    margin-bottom: 12px;
+                  "
+                >
+                  Ethical Hacking — Module 3 · Friday 3:00 PM
+                </p>
+                <button
+                  class="btn btn-green btn-sm"
+                  style="
+                    width: 100%;
+                    justify-content: center;
+                    margin-bottom: 8px;
+                  "
+                  onclick="
+                    toast('Live session started — students can now join.')
+                  "
+                >
+                  ▶️ Start Live Class
+                </button>
+                <button
+                  class="btn btn-ghost btn-sm"
+                  style="
+                    width: 100%;
+                    justify-content: center;
+                    margin-bottom: 8px;
+                  "
+                  onclick="toast('Recording enabled for this session.')"
+                >
+                  ⏺ Record Session
+                </button>
+                <button
+                  class="btn btn-ghost btn-sm"
+                  style="width: 100%; justify-content: center"
+                  onclick="
+                    toast('Recording uploaded to course library automatically.')
+                  "
+                >
+                  ⬆️ Upload Past Recording
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin: Assignments -->
+          <div class="dash-page" data-app="assignments">
+            <div class="dash-header">
+              <div>
+                <h2>Assignment Manager</h2>
+                <div class="sub">Review and grade submissions.</div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Assignment</th>
+                      <th>Submitted</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Amaka Obi</td>
+                      <td>Firewall Rule Design</td>
+                      <td>Jul 5, 2026</td>
+                      <td><span class="dot-status off"></span>Pending</td>
+                      <td>
+                        <button
+                          class="action-link"
+                          onclick="toast('Opening submission...')"
+                        >
+                          Review</button
+                        ><button
+                          class="action-link"
+                          onclick="toast('Grade saved.')"
+                        >
+                          Grade
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Tunde Fashola</td>
+                      <td>Forensics Case Report</td>
+                      <td>Jul 4, 2026</td>
+                      <td><span class="dot-status off"></span>Pending</td>
+                      <td>
+                        <button
+                          class="action-link"
+                          onclick="toast('Opening submission...')"
+                        >
+                          Review</button
+                        ><button
+                          class="action-link"
+                          onclick="toast('Grade saved.')"
+                        >
+                          Grade
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Chidi Eze</td>
+                      <td>Research Proposal Draft</td>
+                      <td>Jul 1, 2026</td>
+                      <td><span class="dot-status on"></span>Graded — 88%</td>
+                      <td>
+                        <button
+                          class="action-link"
+                          onclick="toast('Opening feedback...')"
+                        >
+                          View
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin: Messages -->
+          <div class="dash-page" data-app="messages">
+            <div class="dash-header">
+              <div>
+                <h2>Messages &amp; Announcements</h2>
+                <div class="sub">Notify students instantly.</div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="field">
+                <label>Send to</label
+                ><select>
+                  <option>All Students</option>
+                  <option>Cyber Security 101</option>
+                  <option>Ethical Hacking</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Message</label
+                ><textarea
+                  rows="3"
+                  placeholder="Tomorrow's class starts at 2PM."
+                ></textarea>
+              </div>
+              <button
+                class="btn btn-sage btn-sm"
+                onclick="toast('Announcement sent — students notified.')"
+              >
+                Send Announcement
+              </button>
+              <hr
+                style="
+                  border: none;
+                  border-top: 1px solid var(--line);
+                  margin: 18px 0;
+                "
+              />
+              <h3 style="margin-bottom: 8px">Recent Announcements</h3>
+              <div class="list-row">
+                <span>Tomorrow's class starts at 2PM.</span
+                ><span style="color: var(--muted); font-size: 0.76rem"
+                  >2h ago</span
+                >
+              </div>
+              <div class="list-row">
+                <span>New resource uploaded in Network Security.</span
+                ><span style="color: var(--muted); font-size: 0.76rem"
+                  >1d ago</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin: Analytics -->
+          <div class="dash-page" data-app="analytics">
+            <div class="dash-header">
+              <div>
+                <h2>Analytics</h2>
+                <div class="sub">Engagement across your academy.</div>
+              </div>
+            </div>
+            <div class="widget-grid">
+              <div class="panel">
+                <h3>Course Completion Rate</h3>
+                <div id="analyticsCompletion"></div>
+              </div>
+              <div class="panel">
+                <h3>Most Popular Course</h3>
+                <div style="text-align: center; padding: 18px 0">
+                  <div class="mini-stat" style="align-items: center">
+                    <b>Cyber Security 101</b><span>412 active students</span>
+                  </div>
+                </div>
+                <h3 style="margin-top: 16px">Avg. Attendance</h3>
+                <div class="mini-stat">
+                  <b>82%</b><span>Live class attendance rate</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toastBox"></div>
+
+    <script>
+      /* ============================================================
+           DATA
+        ============================================================ */
+      const COURSES = [
+        {
+          id: "cyber",
+          title: "Cyber Security 101",
+          full: "Introduction to Cyber Security",
+          cat: "Security",
+          progress: 75,
+          grad: ["#123524", "#355E3B"],
+        },
+        {
+          id: "network",
+          title: "Network Security",
+          full: "Network Security",
+          cat: "Security",
+          progress: 55,
+          grad: ["#355E3B", "#A3B18A"],
+        },
+        {
+          id: "forensics",
+          title: "Digital Forensics",
+          full: "Digital Forensics",
+          cat: "Security",
+          progress: 40,
+          grad: ["#123524", "#A3B18A"],
+        },
+        {
+          id: "hacking",
+          title: "Ethical Hacking",
+          full: "Ethical Hacking",
+          cat: "Security",
+          progress: 60,
+          grad: ["#355E3B", "#123524"],
+        },
+        {
+          id: "research",
+          title: "Research Methodology",
+          full: "Research Methodology",
+          cat: "Research",
+          progress: 30,
+          grad: ["#A3B18A", "#355E3B"],
+        },
+        {
+          id: "supervision",
+          title: "Project Supervision",
+          full: "Project Supervision",
+          cat: "Research",
+          progress: 20,
+          grad: ["#123524", "#A3B18A"],
+        },
+        {
+          id: "analysis",
+          title: "Data Analysis",
+          full: "Data Analysis",
+          cat: "Computing",
+          progress: 90,
+          grad: ["#355E3B", "#123524"],
+        },
+        {
+          id: "fundamentals",
+          title: "Computer Fundamentals",
+          full: "Computer Fundamentals",
+          cat: "Computing",
+          progress: 100,
+          grad: ["#A3B18A", "#123524"],
+        },
+      ];
+
+      const STUDENTS = [
+        {
+          name: "Amaka Obi",
+          email: "amaka.obi@email.com",
+          courses: 3,
+          active: true,
+        },
+        {
+          name: "Tunde Fashola",
+          email: "tunde.f@email.com",
+          courses: 2,
+          active: true,
+        },
+        {
+          name: "Chidi Eze",
+          email: "chidi.eze@email.com",
+          courses: 4,
+          active: true,
+        },
+        {
+          name: "Grace Nwosu",
+          email: "grace.nwosu@email.com",
+          courses: 1,
+          active: false,
+        },
+        {
+          name: "Jamie Salako",
+          email: "jamie.salako@email.com",
+          courses: 4,
+          active: true,
+        },
+      ];
+
+      /* ============================================================
+           THEME TOGGLE
+        ============================================================ */
+      function getTheme() {
+        const stored = localStorage.getItem("drjess-theme");
+        if (stored === "dark" || stored === "light") return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        const icons = document.querySelectorAll('[id^="themeIcon"]');
+        icons.forEach((icon) => {
+          icon.className =
+            theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
+        });
+        localStorage.setItem("drjess-theme", theme);
+      }
+
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        applyTheme(next);
+      }
+
+      // Apply on load
+      applyTheme(getTheme());
+
+      /* ============================================================
+           DISCLAIMER DISMISS
+        ============================================================ */
+      function dismissDisclaimer() {
+        const bar = document.getElementById("disclaimerBar");
+        bar.style.display = "none";
+        document.querySelectorAll(".topbar").forEach((t) => {
+          t.style.top = "0";
+        });
+        // Store dismissal for session
+        sessionStorage.setItem("disclaimer-dismissed", "1");
+      }
+
+      // Check if previously dismissed this session
+      if (sessionStorage.getItem("disclaimer-dismissed") === "1") {
+        document.getElementById("disclaimerBar").style.display = "none";
+        document.querySelectorAll(".topbar").forEach((t) => {
+          t.style.top = "0";
+        });
+      }
+
+      /* ============================================================
+           RENDER HELPERS
+        ============================================================ */
+      function courseCardHTML(c, withProgress) {
+        return `<div class="course-card" onclick="openCourse('${c.id}')">
+    <div class="course-thumb" style="background:linear-gradient(135deg, ${c.grad[0]}, ${c.grad[1]});">
+      <span class="cat-badge">${c.cat}</span>${c.title}
+    </div>
+    <div class="course-body">
+      <div class="meta"><span>${c.full}</span><span>${withProgress ? c.progress + "%" : ""}</span></div>
+      ${withProgress ? `<div class="progress-track"><div class="progress-fill" style="width:${c.progress}%"></div></div>` : ""}
+      <button class="btn btn-green btn-sm" style="width:100%; justify-content:center;">${withProgress ? "Continue" : "View Course"}</button>
+    </div>
+  </div>`;
+      }
+
+      function renderCourseGrids() {
+        document.getElementById("homeCourseGrid").innerHTML = COURSES.slice(
+          0,
+          4,
+        )
+          .map((c) => courseCardHTML(c, false))
+          .join("");
+        document.getElementById("catalogGrid").innerHTML = COURSES.map((c) =>
+          courseCardHTML(c, false),
+        ).join("");
+        document.getElementById("studentCourseGrid").innerHTML = COURSES.map(
+          (c) => courseCardHTML(c, true),
+        ).join("");
+        document.getElementById("adminCourseGrid").innerHTML = COURSES.map(
+          (c) => `
+    <div class="course-card" style="cursor:default;">
+      <div class="course-thumb" style="background:linear-gradient(135deg, ${c.grad[0]}, ${c.grad[1]});"><span class="cat-badge">${c.cat}</span>${c.title}</div>
+      <div class="course-body">
+        <div class="meta"><span>${c.full}</span><span>${c.progress}% avg.</span></div>
+        <div style="display:flex; gap:6px; margin-top:8px;">
+          <button class="btn btn-ghost btn-sm" style="flex:1; justify-content:center;" onclick="toast('Editing ${c.title}...')">Edit</button>
+          <button class="btn btn-ghost btn-sm" style="flex:1; justify-content:center;" onclick="toast('Opening modules for ${c.title}...')">Modules</button>
+        </div>
+      </div>
+    </div>`,
+        ).join("");
+      }
+
+      function renderStudentProgress() {
+        document.getElementById("studentProgressList").innerHTML =
+          COURSES.slice(0, 4)
+            .map(
+              (c) => `
+    <div style="margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; font-size:.82rem; margin-bottom:5px;"><span>${c.title}</span><span style="color:var(--muted);">${c.progress}%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:${c.progress}%"></div></div>
+    </div>`,
+            )
+            .join("");
+      }
+
+      function renderResourcesStudent() {
+        const files = [
+          {
+            name: "Cyber Security 101 — Full Notes.pdf",
+            size: "2.1 MB",
+            type: "pdf",
+          },
+          { name: "Network Security Slides.pptx", size: "4.6 MB", type: "ppt" },
+          {
+            name: "Forensics Case Study Files.zip",
+            size: "12 MB",
+            type: "zip",
+          },
+          {
+            name: "Ethical Hacking Reading List.docx",
+            size: "520 KB",
+            type: "doc",
+          },
+        ];
+        document.getElementById("resourceListStudent").innerHTML = files
+          .map(
+            (f) => `
+    <div class="file-row"><div class="left"><div class="file-ic ${f.type}">${f.type.toUpperCase()}</div><div><div class="name">${f.name}</div><div class="size">${f.size}</div></div></div>
+    <button class="btn btn-ghost btn-sm" onclick="toast('Downloading ${f.name}...')">Download</button></div>`,
+          )
+          .join("");
+      }
+
+      function renderStudentTable() {
+        document.getElementById("studentTableBody").innerHTML = STUDENTS.map(
+          (s) => `
+    <tr>
+      <td>${s.name}</td><td>${s.email}</td><td>${s.courses}</td>
+      <td><span class="dot-status ${s.active ? "on" : "off"}"></span>${s.active ? "Active" : "Suspended"}</td>
+      <td>
+        <button class="action-link" onclick="toast('Viewing progress for ${s.name}...')">View</button>
+        <button class="action-link" onclick="toast('Password reset link sent to ${s.name}.')">Reset PW</button>
+        <button class="action-link danger" onclick="toast('${s.name} suspended.')">Suspend</button>
+      </td>
+    </tr>`,
+        ).join("");
+      }
+
+      function renderAnalytics() {
+        document.getElementById("analyticsCompletion").innerHTML = COURSES.map(
+          (c) => `
+    <div style="margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; font-size:.82rem; margin-bottom:4px;"><span>${c.title}</span><span style="color:var(--muted);">${c.progress}%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:${c.progress}%"></div></div>
+    </div>`,
+        ).join("");
+      }
+
+      /* ============================================================
+           NAVIGATION
+        ============================================================ */
+      function hideAllPages() {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("is-active"));
+      }
+
+      function setChromeVisible(show) {
+        document.getElementById("publicTopbar").style.display = show
+          ? ""
+          : "none";
+        document.getElementById("publicFooter").style.display = show
+          ? ""
+          : "none";
+      }
+
+      function showPublic(name) {
+        hideAllPages();
+        setChromeVisible(true);
+        document.getElementById("page-" + name).classList.add("is-active");
+        document
+          .querySelectorAll("#publicNav button")
+          .forEach((b) =>
+            b.classList.toggle("is-active", b.dataset.nav === name),
+          );
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function showStudent(name) {
+        hideAllPages();
+        setChromeVisible(false);
+        document.getElementById("page-student").classList.add("is-active");
+        document
+          .querySelectorAll("#page-student .dash-page")
+          .forEach((p) =>
+            p.classList.toggle("is-active", p.dataset.spp === name),
+          );
+        document
+          .querySelectorAll("#page-student .side-link[data-sp]")
+          .forEach((l) =>
+            l.classList.toggle("is-active", l.dataset.sp === name),
+          );
+        window.scrollTo({ top: 0 });
+      }
+
+      function showAdmin(name) {
+        hideAllPages();
+        setChromeVisible(false);
+        document.getElementById("page-admin").classList.add("is-active");
+        document
+          .querySelectorAll("#page-admin .dash-page")
+          .forEach((p) =>
+            p.classList.toggle("is-active", p.dataset.app === name),
+          );
+        document
+          .querySelectorAll("#page-admin .side-link[data-ap]")
+          .forEach((l) =>
+            l.classList.toggle("is-active", l.dataset.ap === name),
+          );
+        window.scrollTo({ top: 0 });
+      }
+
+      function openCourse(id) {
+        const c = COURSES.find((x) => x.id === id) || COURSES[0];
+        document.getElementById("courseDetailTitle").textContent = c.title;
+        document.getElementById("courseDetailLesson").textContent =
+          "Lesson 4: Continue where you left off";
+        hideAllPages();
+        setChromeVisible(false);
+        document.getElementById("page-coursedetail").classList.add("is-active");
+        switchTab("notes");
+        window.scrollTo({ top: 0 });
+      }
+
+      function switchTab(name) {
+        document
+          .querySelectorAll(".tabbar button")
+          .forEach((b) =>
+            b.classList.toggle("is-active", b.dataset.tab === name),
+          );
+        document
+          .querySelectorAll(".tabpane")
+          .forEach((p) =>
+            p.classList.toggle("is-active", p.dataset.pane === name),
+          );
+      }
+
+      /* ============================================================
+           STUDENT AUTH MODAL
+        ============================================================ */
+      function openAuth() {
+        document.getElementById("authModal").classList.add("is-open");
+      }
+
+      function closeAuth() {
+        document.getElementById("authModal").classList.remove("is-open");
+      }
+
+      function doLogin(e) {
+        e.preventDefault();
+        closeAuth();
+        showStudent("dashboard");
+      }
+
+      /* ============================================================
+           DEDICATED ADMIN LOGIN
+        ============================================================ */
+      function showAdminLogin() {
+        hideAllPages();
+        setChromeVisible(false);
+        document.getElementById("page-adminlogin").classList.add("is-active");
+        document.getElementById("adminLoginError").textContent = "";
+        window.scrollTo({ top: 0 });
+      }
+
+      function doAdminLogin(e) {
+        e.preventDefault();
+        const code = document.getElementById("adminCode").value.trim();
+        const errBox = document.getElementById("adminLoginError");
+        if (!/^\d{6}$/.test(code)) {
+          errBox.textContent =
+            "Enter the 6-digit security code sent to your registered device.";
+          return;
+        }
+        errBox.textContent = "";
+        showAdmin("dashboard");
+      }
+
+      function logout() {
+        showPublic("home");
+      }
+
+      /* ============================================================
+           LIVE CLASS COUNTDOWN (demo)
+        ============================================================ */
+      function goLive() {
+        const room = document.getElementById("liveRoomStudent");
+        room.innerHTML = `
+    <div class="live-pulse"><span class="dotb"></span> LIVE NOW</div>
+    <div style="font-family:'Fraunces',serif; font-size:1.5rem;">Ethical Hacking — Module 3</div>
+    <div class="live-tools">
+      <button onclick="toast('Joined the live session.')">🎥 Join Live</button>
+      <button onclick="toast('Chat panel opened.')">💬 Chat</button>
+      <button onclick="toast('Hand raised — instructor notified.')">✋ Raise Hand</button>
+      <button onclick="toast('Microphone muted.')">🎙 Mic</button>
+      <button onclick="toast('Camera turned off.')">📷 Camera</button>
+    </div>`;
+      }
+
+      /* ============================================================
+           TOAST
+        ============================================================ */
+      let toastTimer;
+
+      function toast(msg) {
+        const box = document.getElementById("toastBox");
+        box.textContent = msg;
+        box.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.remove("show"), 3200);
+      }
+
+      /* ============================================================
+           INIT
+        ============================================================ */
+      renderCourseGrids();
+      renderStudentProgress();
+      renderResourcesStudent();
+      renderStudentTable();
+      renderAnalytics();
+    </script>
+  </body>
+</html>
